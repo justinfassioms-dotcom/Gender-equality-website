@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Gender Stereotypes | Event Showcase</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f3f4f6;
+    transition: 0.3s;
+}
+
+.dark-mode {
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+nav {
+    background: #111827;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 20px;
+    text-decoration: none;
+}
+
+header {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.controls {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 10px;
+    width: 250px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button.toggle {
+    padding: 10px 15px;
+    margin-left: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.category {
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+.category h2 {
+    border-left: 6px solid #7c3aed;
+    padding-left: 10px;
+}
+
+.accordion-item {
+    background: white;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.6s ease;
+}
+
+.dark-mode .accordion-item {
+    background: #1e293b;
+}
+
+.accordion-header {
+    padding: 16px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    padding: 0 16px;
+}
+
+.accordion-content p {
+    padding: 10px 0 15px 0;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Pledge Button */
+.pledge-btn {
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #7c3aed, #5b21b6);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.pledge-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(124, 58, 237, 0.4);
+}
+
+.pledge-btn:active {
+    transform: scale(0.96);
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    pointer-events: none;
+    border-radius: 50%;
+    z-index: 9999;
+}
+
+@keyframes explode {
+    0% {
+        transform: translate(0, 0);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x), var(--y));
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="stereotypes.html">Stereotypes</a>
+<a href="archives.html">Archives</a>
+</nav>
+
+<header>
+<h1>Challenging 50 Gender Stereotypes</h1>
+<p>Click to explore. Reflect. Rethink.</p>
+</header>
+
+<div class="controls">
+<input type="text" id="search" placeholder="Search stereotype...">
+<button class="toggle" onclick="toggleDarkMode()">Toggle Dark Mode</button>
+</div>
+
+
+<!-- FAMILY & HOME -->
+<div class="category">
+<h2>Family & Home</h2>
+
+<div class="accordion-item">
+<div class="accordion-header">Women belong in the kitchen.</div>
+<div class="accordion-content"><p>Domestic work is a shared human responsibility, not a gender assignment.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Men must be the primary breadwinners.</div>
+<div class="accordion-content"><p>Financial capability is determined by opportunity and skill, not gender.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Fathers are less capable caregivers.</div>
+<div class="accordion-content"><p>Parenting ability depends on involvement, not biology.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Women must prioritize marriage over career.</div>
+<div class="accordion-content"><p>This reduces identity to relational roles rather than personal ambition.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Men shouldn’t cook.</div>
+<div class="accordion-content"><p>Cooking is a life skill, not a gender trait.</p></div>
+</div>
+
+</div>
+
+<!-- EDUCATION & CAREERS -->
+<div class="category">
+<h2>Education & Careers</h2>
+
+<div class="accordion-item">
+<div class="accordion-header">Engineering is for men.</div>
+<div class="accordion-content"><p>STEM ability is learned and developed, not inherited by gender.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Nursing is for women.</div>
+<div class="accordion-content"><p>Care professions require empathy, not femininity.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Girls are bad at math.</div>
+<div class="accordion-content"><p>Performance differences often reflect encouragement and access, not ability.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Women are too emotional to lead.</div>
+<div class="accordion-content"><p>Emotional intelligence strengthens leadership rather than weakening it.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Men don’t need parental leave.</div>
+<div class="accordion-content"><p>Shared parenting promotes equality at home and in the workplace.</p></div>
+</div>
+
+</div>
+
+<!-- PERSONALITY & EMOTIONS -->
+<div class="category">
+<h2>Personality & Emotions</h2>
+
+<div class="accordion-item">
+<div class="accordion-header">Boys don’t cry.</div>
+<div class="accordion-content"><p>Suppressing emotion harms mental health and discourages vulnerability.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Women gossip more.</div>
+<div class="accordion-content"><p>This stereotype trivializes women’s communication patterns.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Men must always be dominant.</div>
+<div class="accordion-content"><p>Healthy relationships rely on equality, not dominance.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Women are overly dramatic.</div>
+<div class="accordion-content"><p>Labeling emotion as drama dismisses legitimate concerns.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Men don’t need therapy.</div>
+<div class="accordion-content"><p>Mental health care is essential for everyone.</p></div>
+</div>
+
+</div>
+
+<!-- WORKPLACE -->
+<div class="category">
+<h2>Workplace & Leadership</h2>
+
+<div class="accordion-item">
+<div class="accordion-header">Women aren’t good negotiators.</div>
+<div class="accordion-content"><p>Negotiation is a skill developed through experience, not gender.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Men are natural leaders.</div>
+<div class="accordion-content"><p>Leadership ability stems from competence and vision, not masculinity.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Women exaggerate harassment.</div>
+<div class="accordion-content"><p>This belief silences victims and protects harmful systems.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Men shouldn’t work under female bosses.</div>
+<div class="accordion-content"><p>Professional respect is based on hierarchy and skill, not gender.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Women are less ambitious.</div>
+<div class="accordion-content"><p>Ambition looks different across individuals, not genders.</p></div>
+</div>
+
+</div>
+
+<!-- SPORTS -->
+<div class="category">
+<h2>Sports & Physical Ability</h2>
+
+<div class="accordion-item">
+<div class="accordion-header">Girls are bad at sports.</div>
+<div class="accordion-content"><p>Access and encouragement shape performance more than gender.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Certain sports are only for boys.</div>
+<div class="accordion-content"><p>Sports are activities, not gender identities.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Girls are too fragile for competitive sports.</div>
+<div class="accordion-content"><p>This discourages participation and undermines confidence.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Men shouldn’t do dance or gymnastics.</div>
+<div class="accordion-content"><p>Artistic expression is not gendered.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Men are always physically stronger.</div>
+<div class="accordion-content"><p>Strength varies individually, not universally by gender.</p></div>
+</div>
+
+</div>
+
+<!-- MEDIA & CULTURE -->
+<div class="category">
+<h2>Media & Culture</h2>
+
+<div class="accordion-item">
+<div class="accordion-header">Pink is for girls; blue is for boys.</div>
+<div class="accordion-content"><p>Color associations are socially constructed and change over time.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Women are valued more for appearance.</div>
+<div class="accordion-content"><p>This narrative reduces women to physical standards instead of ability.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Men shouldn’t care about fashion.</div>
+<div class="accordion-content"><p>Personal style is expression, not femininity.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Men must initiate relationships.</div>
+<div class="accordion-content"><p>This reinforces passive expectations for women and pressure on men.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Strong women must lack emotion.</div>
+<div class="accordion-content"><p>Strength and vulnerability can coexist.</p></div>
+</div>
+
+</div>
+
+<!-- SAFETY & POWER -->
+<div class="category">
+<h2>Safety & Social Control</h2>
+
+<div class="accordion-item">
+<div class="accordion-header">Girls shouldn’t stay out late.</div>
+<div class="accordion-content"><p>This shifts responsibility for safety onto women instead of unsafe environments.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Clothing determines respect.</div>
+<div class="accordion-content"><p>Respect is a right, not something earned through appearance.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Men can’t be victims of abuse.</div>
+<div class="accordion-content"><p>This prevents male survivors from seeking help.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Women provoke harassment.</div>
+<div class="accordion-content"><p>Blaming victims protects perpetrators.</p></div>
+</div>
+
+<div class="accordion-item">
+<div class="accordion-header">Equality means women overpower men.</div>
+<div class="accordion-content"><p>Equality seeks fairness, not dominance.</p></div>
+</div>
+
+</div>
+
+<!-- REFLECTION SECTION -->
+<div class="category">
+<h2>Reflection</h2>
+
+<div style="background:white; padding:25px; border-radius:10px; box-shadow:0 4px 8px rgba(0,0,0,0.08);">
+
+<p><strong>Pause for a moment.</strong></p>
+
+<p>
+How many of these stereotypes have you heard growing up?
+How many have you unknowingly believed?
+How many have shaped the way you see yourself or others?
+</p>
+
+<p>
+Gender equality is not only about laws and policies.
+It begins with questioning the assumptions we carry within us.
+</p>
+
+<p>
+Real change starts when awareness becomes personal.
+</p>
+
+</div>
+</div>
+
+<!-- PLEDGE SECTION -->
+<div class="category">
+<h2>Take the Equality Pledge</h2>
+
+<div style="background:white; padding:25px; border-radius:10px; text-align:center; box-shadow:0 4px 8px rgba(0,0,0,0.08);">
+
+<p>
+I commit to questioning harmful stereotypes,
+supporting equal opportunities,
+and promoting dignity and respect for all genders.
+</p>
+
+<button id="pledgeBtn" class="pledge-btn" onclick="pledge()">
+I Take the Pledge
+</button>
+
+<p id="pledgeMessage" style="margin-top:15px; font-weight:bold;"></p>
+
+</div>
+</div>
+<audio id="applauseSound">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6f3f66cbe5.mp3?filename=small-applause-6695.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    // Dark Mode
+    window.toggleDarkMode = function() {
+        document.body.classList.toggle("dark-mode");
+    };
+
+    // Search
+    const searchInput = document.getElementById("search");
+    if (searchInput) {
+        searchInput.addEventListener("keyup", function () {
+            let filter = this.value.toLowerCase();
+            document.querySelectorAll(".accordion-item").forEach(item => {
+                item.style.display =
+                    item.innerText.toLowerCase().includes(filter) ? "" : "none";
+            });
+        });
+    }
+
+    // Accordion
+    document.addEventListener("click", function(e) {
+        if (e.target.classList.contains("accordion-header")) {
+            const content = e.target.nextElementSibling;
+            const open = document.querySelector(".accordion-content.active");
+
+            if (open && open !== content) {
+                open.style.maxHeight = null;
+                open.classList.remove("active");
+            }
+
+            if (content.classList.contains("active")) {
+                content.style.maxHeight = null;
+                content.classList.remove("active");
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                content.classList.add("active");
+            }
+        }
+    });
+
+    // Scroll reveal
+    const items = document.querySelectorAll(".accordion-item");
+    window.addEventListener("scroll", () => {
+        items.forEach(item => {
+            const rect = item.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 50) {
+                item.classList.add("show");
+            }
+        });
+    });
+
+});
+
+// Pledge
+function pledge() {
+    document.getElementById("pledgeMessage").innerText =
+        "Thank you for committing to equality. Change begins with you.";
+
+    launchConfetti();
+    playApplause();
+}
+
+// Confetti Explosion
+function launchConfetti() {
+    const button = document.getElementById("pledgeBtn");
+    if (!button) return;
+
+    const rect = button.getBoundingClientRect();
+    const colors = ["#7c3aed", "#2563eb", "#ec4899", "#10b981", "#f59e0b"];
+
+    for (let i = 0; i < 80; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+
+        confetti.style.left = rect.left + rect.width / 2 + "px";
+        confetti.style.top = rect.top + rect.height / 2 + "px";
+        confetti.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        const angle = Math.random() * 2 * Math.PI;
+        const distance = Math.random() * 200 + 50;
+
+        confetti.style.setProperty("--x", Math.cos(angle) * distance + "px");
+        confetti.style.setProperty("--y", Math.sin(angle) * distance + "px");
+
+        confetti.style.animation = "explode 1.2s ease-out forwards";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 1200);
+    }
+}
+
+// Applause
+function playApplause() {
+    const sound = document.getElementById("applauseSound");
+    if (sound) {
+        sound.currentTime = 0;
+        sound.volume = 0.4;
+        sound.play().catch(() => {});
+    }
+}
+
+</script>
